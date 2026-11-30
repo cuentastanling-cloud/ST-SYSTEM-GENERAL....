@@ -1,46 +1,9 @@
-# ST-SYSTEM-GENERAL....
-EL SISTEMA ENTERO DE 1 MILLON EN LA APLICACIÓN DE INFORMSCION VALIOSA 
+# ST ARENA Android v0.4.0 — build/test scaffold
 
-# ST-SYSTEM-GENERAL....
+This Android wrapper hosts the ST ARENA v0.4 preview locally in a WebView. Local demo data uses browser localStorage.
 
-# EL SISTEMA ENTERO DE 1 MILLÓN
+**Not production:** no real login, sports API, cloud backend, money, betting, secure admin, telemetry or crash reporting. APK is not yet compiled or device-tested.
 
-## Aplicación de información valiosa
+Build in Android Studio (JDK 17, Android SDK 35, Gradle plugin 8.7.3) or use the included Colab notebook and upload this ZIP.
 
-El centro principal de todo el ecosistema ST SYSTEM.
-
-### OBJETIVO
-Construir un sistema digital que reúna información valiosa, proyectos, aplicaciones, inteligencia, documentos, herramientas y administración.
-
-### MÓDULOS
-
-- ST ARENA
-- ST APPS
-- ST WEB
-- ST BUSINESS
-- ST DATA
-- ST CONTROL
-- ST INTELLIGENCE
-- ST LAB
-- DOCUMENTACIÓN
-
-### FUNCIONES FUTURAS
-
-- Panel de control general.
-- Buscador inteligente de información.
-- Registro de proyectos.
-- Documentos y archivos.
-- Seguimiento de tareas.
-- Organización de ideas.
-- Sistema de seguridad.
-- Gestión desde Android.
-- Plataforma Web.
-- Historial y registros.
-
-### ESTADO
-
-Proyecto en desarrollo.
-
-No se considera una función terminada hasta ser desarrollada, probada y verificada.
-
-ST SYSTEM — UN SISTEMA. UNA VISIÓN.
+Build command: `gradle assembleDebug` (debug APK path: `app/build/outputs/apk/debug/app-debug.apk`).
