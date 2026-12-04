@@ -1,0 +1,21 @@
+name: ST Sports Analytics checks
+on:
+  pull_request:
+    paths:
+      - "ST-SPORTS-ANALYTICS/**"
+  push:
+    branches: [main]
+    paths:
+      - "ST-SPORTS-ANALYTICS/**"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ST-SPORTS-ANALYTICS
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
