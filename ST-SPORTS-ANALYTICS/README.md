@@ -39,3 +39,13 @@ Abre `index.html` en un navegador moderno o publícalo como sitio estático. No 
 - Separar hechos, estimaciones y datos faltantes.
 - No inventar lesiones, alineaciones, cuotas ni resultados.
 - Mantener el producto como herramienta de análisis, no como casa de apuestas.
+
+## Panel operativo y datos reales
+
+- Abre `operational.html` para consultar el calendario y registrar simulaciones.
+- La ruta `api/sports.js` consulta SportAPI desde el servidor; la clave nunca debe exponerse al navegador.
+- Sigue `docs/DATA_SETUP.md` para crear una clave gratuita y configurarla como variable `SPORTAPI_API_KEY` en Vercel.
+- El proyecto raíz de despliegue debe ser `ST-SPORTS-ANALYTICS`.
+- Pruebas automáticas: `npm test` (Node.js 20+).
+
+El proveedor gratuito documenta cuotas de solicitudes y límites de cobertura; la integración no ofrece cuotas de apuestas ni genera predicciones automáticas. Verifica siempre la documentación y términos vigentes.
