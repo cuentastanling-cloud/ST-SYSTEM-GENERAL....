@@ -55,6 +55,17 @@ jobs:
           fi
           echo "ANDROID_PROJECT_DIR=$(dirname "$SETTINGS_FILE")" >> "$GITHUB_ENV"
           echo "Found Android project at $(dirname "$SETTINGS_FILE")"
+          PROJECT_DIR="$(dirname "$SETTINGS_FILE")"
+          RESOURCE_DIR="$PROJECT_DIR/app/src/main/res/values"
+          if ! grep -RqsE '<style[[:space:]]+name="AppTheme"' "$PROJECT_DIR/app/src/main/res" 2>/dev/null; then
+            if [ ! -f "$GITHUB_WORKSPACE/styles.xml" ]; then
+              echo "::error::AppTheme is missing and the repository fallback styles.xml is unavailable."
+              exit 1
+            fi
+            mkdir -p "$RESOURCE_DIR"
+            cp "$GITHUB_WORKSPACE/styles.xml" "$RESOURCE_DIR/st-arena-theme.xml"
+            echo "Added the repository AppTheme resource because the packaged project did not define it."
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
