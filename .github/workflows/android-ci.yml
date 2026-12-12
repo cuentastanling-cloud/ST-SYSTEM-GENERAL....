@@ -76,6 +76,22 @@ jobs:
         working-directory: ${{ env.ANDROID_PROJECT_DIR }}
         run: gradle tasks --no-daemon
 
+      - name: Inspect packaged Android compiler configuration
+        working-directory: ${{ env.ANDROID_PROJECT_DIR }}
+        shell: bash
+        run: |
+          echo "=== Gradle files ==="
+          find . -maxdepth 3 \( -name 'build.gradle' -o -name 'build.gradle.kts' \) -print
+          echo "=== App module build configuration ==="
+          for f in app/build.gradle app/build.gradle.kts; do
+            if [ -f "$f" ]; then
+              echo "--- $f ---"
+              sed -n '1,240p' "$f"
+            fi
+          done
+          echo "=== Kotlin JVM target declarations ==="
+          grep -RniE 'jvmTarget|sourceCompatibility|targetCompatibility|kotlinOptions|compilerOptions|jvmToolchain' --include='*.gradle' --include='*.gradle.kts' . || true
+
       - name: Run unit tests
         working-directory: ${{ env.ANDROID_PROJECT_DIR }}
         run: gradle testDebugUnitTest --no-daemon
