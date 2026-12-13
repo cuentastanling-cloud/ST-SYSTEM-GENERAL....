@@ -92,6 +92,29 @@ jobs:
           echo "=== Kotlin JVM target declarations ==="
           grep -RniE 'jvmTarget|sourceCompatibility|targetCompatibility|kotlinOptions|compilerOptions|jvmToolchain' --include='*.gradle' --include='*.gradle.kts' . || true
 
+      - name: Align Java compilation target with Kotlin JVM 17
+        working-directory: ${{ env.ANDROID_PROJECT_DIR }}
+        shell: bash
+        run: |
+          APP_BUILD_FILE="app/build.gradle"
+          if [ ! -f "$APP_BUILD_FILE" ]; then
+            echo "::error::Expected app/build.gradle was not found."
+            exit 1
+          fi
+          if ! grep -q 'sourceCompatibility JavaVersion.VERSION_17' "$APP_BUILD_FILE"; then
+            python3 - <<'PY'
+from pathlib import Path
+p = Path("app/build.gradle")
+s = p.read_text()
+needle = "android {"
+if s.count(needle) != 1:
+    raise SystemExit("Expected exactly one android block; refusing to patch")
+s = s.replace(needle, needle + "\\n    compileOptions {\\n        sourceCompatibility JavaVersion.VERSION_17\\n        targetCompatibility JavaVersion.VERSION_17\\n    }", 1)
+p.write_text(s)
+PY
+          fi
+          grep -A4 'compileOptions' "$APP_BUILD_FILE"
+
       - name: Run unit tests
         working-directory: ${{ env.ANDROID_PROJECT_DIR }}
         run: gradle testDebugUnitTest --no-daemon
