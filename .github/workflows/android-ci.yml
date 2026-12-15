@@ -109,7 +109,7 @@ s = p.read_text()
 needle = "android {"
 if s.count(needle) != 1:
     raise SystemExit("Expected exactly one android block; refusing to patch")
-s = s.replace(needle, needle + "\\n    compileOptions {\\n        sourceCompatibility JavaVersion.VERSION_17\\n        targetCompatibility JavaVersion.VERSION_17\\n    }", 1)
+s = s.replace(needle, needle + "\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }", 1)
 p.write_text(s)
 PY
           fi
