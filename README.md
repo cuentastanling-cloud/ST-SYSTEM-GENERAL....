@@ -1,9 +1,25 @@
-# ST ARENA Android v0.4.0 — build/test scaffold
+# ST ARENA
 
-This Android wrapper hosts the ST ARENA v0.4 preview locally in a WebView. Local demo data uses browser localStorage.
+Aplicación Android demo de ST SYSTEM integrada desde la versión web existente.
 
-**Not production:** no real login, sports API, cloud backend, money, betting, secure admin, telemetry or crash reporting. APK is not yet compiled or device-tested.
+## Estado
 
-Build in Android Studio (JDK 17, Android SDK 35, Gradle plugin 8.7.3) or use the included Colab notebook and upload this ZIP.
+- Rama de desarrollo: `copilot/st-arena-android-build`
+- Construcción: Android Gradle Plugin 8.7.3
+- SDK: 35
+- Java: 17
+- MinSdk: 23
+- Modo: demostración con créditos virtuales
 
-Build command: `gradle assembleDebug` (debug APK path: `app/build/outputs/apk/debug/app-debug.apk`).
+## Compilación
+
+Desde Android Studio:
+
+1. Abrir el repositorio como proyecto Gradle.
+2. Sincronizar Gradle.
+3. Ejecutar **Build > Build APK(s)**.
+4. Seleccionar la variante `debug`.
+
+Resultado esperado:
+
+`app/build/outputs/apk/debug/app-debug.apk`
